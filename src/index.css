@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-bg text-ink font-body antialiased;
+    font-feature-settings: "ss01" on, "cv01" on;
+  }
+
+  html.dark body {
+    @apply bg-dark-bg text-white;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+
+  ::selection {
+    background: #2D5BFF;
+    color: white;
+  }
+
+  :focus-visible {
+    outline: 2px solid #2D5BFF;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  html.dark :focus-visible {
+    outline-color: #00C2A8;
+  }
+}
+
+@layer utilities {
+  .container-content {
+    @apply max-w-content mx-auto px-6 md:px-8;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
